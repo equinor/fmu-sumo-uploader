@@ -227,12 +227,6 @@ def _get_parser() -> argparse.ArgumentParser:
         "casepath", type=str, help="Absolute path to case root"
     )
     parser.add_argument(
-        "searchpath",
-        type=str,
-        help="The 'searchpath' argument is ignored as of version 2.0.0, and can safely be removed",
-        nargs="?",
-    )
-    parser.add_argument(
         "env",
         type=str,
         help="The 'env' argument is ignored and can safely be removed.",
@@ -273,12 +267,6 @@ def _check_arguments(args: argparse.Namespace) -> None:
 
     logger.debug("Running check_arguments()")
     logger.debug("Arguments are: %s", str(vars(args)))
-
-    if args.searchpath is not None:
-        warnings.warn(
-            "The 'searchpath' argument is ignored as of fmu-sumo-uploader 2.0.0, and can safely be removed",
-            category=FutureWarning,
-        )
 
     if (
         args.config_path is not None
