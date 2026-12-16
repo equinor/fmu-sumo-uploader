@@ -19,13 +19,12 @@ class SumoUpload(ForwardModelStepPlugin):
             command=[
                 "sumo_upload",
                 "<SUMO_CASEPATH>",
-                "--config_path",
+                "--config_path",  # TODO: remove completely when warning has been in a couple of Komodo versions
                 "<SUMO_CONFIG_PATH>",
                 "--sumo_mode",
                 "<SUMO_MODE>",
             ],
             default_mapping={
-                "<SUMO_CONFIG_PATH>": "fmuconfig/output/global_variables.yml",
                 "<SUMO_MODE>": "copy",
             },
             stderr_file="sumo_upload.stderr",

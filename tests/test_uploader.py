@@ -442,7 +442,6 @@ def test_case_with_one_child(
         case_metadata_path=case_metadata_path,
         casepath=CASEPATH,
         sumoclient=sumoclient,
-        config_path="tests/data/global_variables.yml",
     )
     e.register()
     time.sleep(1)
