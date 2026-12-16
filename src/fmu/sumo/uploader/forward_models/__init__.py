@@ -26,6 +26,7 @@ class SumoUpload(ForwardModelStepPlugin):
             ],
             default_mapping={
                 "<SUMO_MODE>": "copy",
+                "<SUMO_CONFIG_PATH>": "something",
             },
             stderr_file="sumo_upload.stderr",
             stdout_file="sumo_upload.stdout",
