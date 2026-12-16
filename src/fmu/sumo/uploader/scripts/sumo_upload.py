@@ -272,7 +272,7 @@ def _check_arguments(args: argparse.Namespace) -> None:
         args.config_path is not None
     ):  # TODO: remove completely when warning has been in a couple of Komodo versions
         warnings.warn(
-            "The 'config_path' argument is ignored as of fmu-sumo-uploader 2.12.0, and can safely be removed",
+            "The 'config_path' argument is ignored, and can safely be removed",
             category=FutureWarning,
         )
 
