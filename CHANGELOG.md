@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.1](https://github.com/equinor/fmu-sumo-uploader/compare/2.11.0...v2.11.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* deprecation warning for sumo config path ([#317](https://github.com/equinor/fmu-sumo-uploader/issues/317)) ([3b1d4ef](https://github.com/equinor/fmu-sumo-uploader/commit/3b1d4efe6a8240c382c50e706b1312378059096f))
+
 ## [2.11.0](https://github.com/equinor/fmu-sumo-uploader/compare/2.10.0...2.11.0) (2026-11-16)
 
 
