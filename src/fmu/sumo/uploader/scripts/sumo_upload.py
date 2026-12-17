@@ -91,7 +91,6 @@ def main() -> None:
     sumo_upload_main(
         casepath=args.casepath,
         metadata_path=args.metadata_path,
-        config_path=args.config_path,
         sumo_mode=args.sumo_mode,
     )
 
@@ -149,7 +148,6 @@ def _log_upload_exception(
 def sumo_upload_main(
     casepath: str,
     metadata_path: str,
-    config_path: str = "fmuconfig/output/global_variables.yml",
     sumo_mode: str = "copy",
 ) -> None:
     """A "main" function that can be used both from command line and from ERT workflow"""
@@ -177,7 +175,6 @@ def sumo_upload_main(
             case_metadata_path,
             sumoclient,
             sumo_mode,
-            config_path,
             casepath,
         )
         # add files to the case on disk object
@@ -218,7 +215,6 @@ class SumoUpload(ErtScript):
         sumo_upload_main(
             casepath=parsed_args.casepath,
             metadata_path=parsed_args.metadata_path,
-            config_path=parsed_args.config_path,
             sumo_mode=parsed_args.sumo_mode,
         )
 
@@ -231,22 +227,15 @@ def _get_parser() -> argparse.ArgumentParser:
         "casepath", type=str, help="Absolute path to case root"
     )
     parser.add_argument(
-        "searchpath",
-        type=str,
-        help="The 'searchpath' argument is ignored as of version 2.0.0, and can safely be removed",
-        nargs="?",
-    )
-    parser.add_argument(
         "env",
         type=str,
         help="The 'env' argument is ignored and can safely be removed.",
         nargs="?",
     )
-    parser.add_argument(
+    parser.add_argument(  # TODO: remove completely when warning has been in a couple of Komodo versions
         "--config_path",
         type=str,
-        help="path to global variables relative to runpath",
-        default="fmuconfig/output/global_variables.yml",
+        help="Deprecated and should not be used",
     )
     parser.add_argument(
         "--sumo_mode",
@@ -279,9 +268,11 @@ def _check_arguments(args: argparse.Namespace) -> None:
     logger.debug("Running check_arguments()")
     logger.debug("Arguments are: %s", str(vars(args)))
 
-    if args.searchpath is not None:
+    if (
+        args.config_path is not None
+    ):  # TODO: remove completely when warning has been in a couple of Komodo versions
         warnings.warn(
-            "The 'searchpath' argument is ignored as of fmu-sumo-uploader 2.0.0, and can safely be removed",
+            "The 'config_path' argument is ignored, and can safely be removed",
             category=FutureWarning,
         )
 
